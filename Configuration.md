@@ -18,9 +18,9 @@ Example:
 <one_instance id="network1" start_visible="true"/>
 ```
 
-### Remote → SNMP
+## Remote
 The program has built-in interfaces to control switches from one place. You can specify these interfaces between the `<remotes>` and `</remotes>` tags.
-
+### SNMP
 Currently, the only available remote is the **SNMP Agent**. You can enable it using the `<snmp />` tag.
 
 #### Tag Attributes:
@@ -32,6 +32,22 @@ Example:
 ```xml
 <remotes>
     <snmp port="161" community_read="public" community_write="private"/>
+</remotes>
+```
+
+### EmberPlus
+
+You can enable it using the `<emberplus />` tag.
+
+#### Tag Attributes:
+- `port` optional, Default: 9000
+- `auto_persist` optional, Default: true
+- `identity` optional, Default: `EasyVLANs`
+
+Example:
+```xml
+<remotes>
+    <emberplus auto_persist="false" />
 </remotes>
 ```
 
