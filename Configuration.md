@@ -100,14 +100,14 @@ You can add poll switches using the <poll /> tag.
 
 The tag has three properties:
 
- - method: Specifies which method to poll.
- - interval (in seconds): Defines the polling interval.
- - offset (in seconds): Prevents overload by delaying the start of polling. The poll first waits for the offset, then begins periodic polling at the specified interval.
+ - `method`: Specifies which method to poll.
+ - `interval` (in seconds): Defines the polling interval.
+ - `offset` (in seconds): Prevents overload by delaying the start of polling. The poll first waits for the offset, then begins periodic polling at the specified interval.
 
 The available polling methods are:
- - read_interface_status: Queries port status if the switch supports MIB methods for interface status.
- - read_switch_boottime: Queries boot time status if the switch supports MIB methods for boot time status.
- - read_vlan_membership: Queries VLAN membership.
+ - `read_interface_status`: Queries port status if the switch supports MIB methods for interface status.
+ - `read_switch_boottime`: Queries boot time status if the switch supports MIB methods for boot time status.
+ - `read_vlan_membership`: Queries VLAN membership.
 
 Example:
 ```xml
