@@ -44,6 +44,12 @@ You can enable it using the `<emberplus />` tag.
 - `auto_persist` optional, Default: true
 - `identity` optional, Default: `EasyVLANs`
 
+If you disable auto-persist, you can still save changes by setting the persist boolean to true.
+
+The source signal in the 1:n matrix is the VLANs, with the signal ID corresponding to the VLAN ID. The destination signal ID is determined based on the remote index property.
+
+For more information about the protocol, visit the [Ember+ GitHub repository](https://github.com/Lawo/ember-plus). To view the Ember tree, use the EmberPlus Viewer (also available in the EmberPlus repository).
+
 Example:
 ```xml
 <remotes>
@@ -90,7 +96,26 @@ Inside the switch configuration, you must specify the SNMP version and connectio
 Inside the SNMP configuration, you need to specify the device MIBs. Usage and further information are available on the [[MIBs]] page. You can add multiple MIBs (e.g., one for setting VLANs and another for enabling persistent changes).
 
 ### Polling
-**TODO:** (This section is incomplete and needs further clarification.)
+You can add poll switches using the <poll /> tag.
+
+The tag has three properties:
+
+ - method: Specifies which method to poll.
+ - interval (in seconds): Defines the polling interval.
+ - offset (in seconds): Prevents overload by delaying the start of polling. The poll first waits for the offset, then begins periodic polling at the specified interval.
+
+The available polling methods are:
+ - read_interface_status: Queries port status if the switch supports MIB methods for interface status.
+ - read_switch_boottime: Queries boot time status if the switch supports MIB methods for boot time status.
+ - read_vlan_membership: Queries VLAN membership.
+
+Example:
+```xml
+<switch>
+    <poll method="read_interface_status" interval="10" offset="5">
+    <poll method="read_vlan_membership" interval="10" offset="0">
+</switch>
+```
 
 ## Ports
 After defining switches, you can add the `<ports>` tag to describe the ports managed by the program.
