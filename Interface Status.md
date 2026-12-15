@@ -17,7 +17,7 @@ Example:
 ```xml
 <switch>
     <snmpv2>
-        <if trap_filter="link_up,link_down"/>
+        <if trap_filter="link_up,link_down">
             <fix_poll_status_on_trap />
             <only_for_ports />
             <port_index_offset>48</port_index_offset>
